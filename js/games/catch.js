@@ -12,13 +12,13 @@ export default class Catch {
   constructor(player) {
     this.p = player;
     this.t = 0; this.dur = 30;
-    this.x = 200; this.targetX = null;
+    this.x = W / 2; this.targetX = null;
     this.kL = this.kR = false;
     this.items = []; this.spawn = 0.5;
     this.points = 0; this.stun = 0; this.moving = false;
     this.pops = [];
     this.done = false; this.score = 0;
-    this.groundY = 560;
+    this.groundY = 450;
   }
 
   onKey(code, down) {
@@ -32,7 +32,7 @@ export default class Catch {
     if (this.done) return;
     this.t += dt;
     if (this.t >= this.dur) { this.done = true; return; }
-    const speed = 340;
+    const speed = 460;
     const before = this.x;
     if (this.stun > 0) this.stun -= dt;
     else {
@@ -45,7 +45,7 @@ export default class Catch {
 
     this.spawn -= dt;
     if (this.spawn <= 0) {
-      this.spawn = Math.max(0.22, 0.6 - this.t * 0.012);
+      this.spawn = Math.max(0.18, 0.5 - this.t * 0.011);
       const r = Math.random();
       const type = r < 0.07 ? 'gold' : r < 0.29 + this.t * 0.005 ? 'rock' : 'star';
       this.items.push({ x: rand(20, W - 20), y: -20, vy: rand(160, 240) + this.t * 5, type, rot: rand(0, 6) });
@@ -104,6 +104,6 @@ export default class Catch {
     drawPops(ctx, this.pops);
 
     timeBar(ctx, 1 - this.t / this.dur);
-    label(ctx, `★ ${this.points}`, 200, 55, { size: 28, color: '#fff36b' });
+    label(ctx, `★ ${this.points}`, W / 2, 55, { size: 28, color: '#fff36b' });
   }
 }

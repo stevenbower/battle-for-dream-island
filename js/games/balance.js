@@ -18,7 +18,7 @@ export default class Balance {
     this.pdown = false;
     this.fall = null;
     this.done = false; this.score = 0;
-    this.streaks = Array.from({ length: 22 }, () => ({ x: rand(0, W), y: rand(60, 420), l: rand(15, 40) }));
+    this.streaks = Array.from({ length: 22 }, () => ({ x: rand(0, W), y: rand(60, 320), l: rand(15, 40) }));
   }
 
   onKey(code, down) {
@@ -64,7 +64,7 @@ export default class Balance {
     this.score = Math.round((Math.min(this.t, this.dur) / this.dur) * 100);
     if (Math.abs(this.a) > 0.65) {
       const side = Math.sign(this.a);
-      this.fall = { t: 0, x: 200 + side * 40, y: 400 - 70, vx: side * 140, vy: -250, rot: this.a, vr: side * 6 };
+      this.fall = { t: 0, x: 360 + side * 40, y: 340 - 70, vx: side * 140, vy: -250, rot: this.a, vr: side * 6 };
     } else if (this.t >= this.dur) this.finish(100);
   }
 
@@ -74,15 +74,17 @@ export default class Balance {
     clouds(ctx, t, 10, 0.75);
     // canyon
     ctx.fillStyle = '#5a2e1b';
-    ctx.fillRect(0, 380, W, H - 380);
+    ctx.fillRect(0, 320, W, H - 320);
     ctx.fillStyle = '#c4672f';
-    ctx.beginPath(); ctx.moveTo(0, 380); ctx.lineTo(90, 380); ctx.lineTo(70, H); ctx.lineTo(0, H); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(W, 380); ctx.lineTo(310, 380); ctx.lineTo(330, H); ctx.lineTo(W, H); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 320); ctx.lineTo(170, 320); ctx.lineTo(140, H); ctx.lineTo(0, H); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W, 320); ctx.lineTo(550, 320); ctx.lineTo(580, H); ctx.lineTo(W, H); ctx.fill();
+    ctx.fillStyle = '#d98a4e';
+    ctx.fillRect(0, 316, 170, 8); ctx.fillRect(550, 316, 170, 8);
     // pillar
     ctx.fillStyle = '#a0522d';
-    ctx.beginPath(); ctx.moveTo(200, 400); ctx.lineTo(175, H); ctx.lineTo(225, H); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(360, 340); ctx.lineTo(332, H); ctx.lineTo(388, H); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#7a3c1e';
-    ctx.beginPath(); ctx.moveTo(200, 398); ctx.lineTo(184, 425); ctx.lineTo(216, 425); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(360, 338); ctx.lineTo(344, 365); ctx.lineTo(376, 365); ctx.closePath(); ctx.fill();
 
     // wind streaks
     ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.8, Math.abs(this.wind) * 0.6)})`;
@@ -93,9 +95,9 @@ export default class Balance {
 
     // plank + character
     ctx.save();
-    ctx.translate(200, 400);
+    ctx.translate(360, 340);
     ctx.rotate(this.a);
-    rrect(ctx, -150, -14, 300, 14, 4);
+    rrect(ctx, -170, -14, 340, 14, 4);
     ctx.fillStyle = '#d9a35b'; ctx.fill();
     ctx.strokeStyle = '#7a4b1c'; ctx.lineWidth = 3; ctx.stroke();
     if (!this.fall) {
@@ -108,12 +110,12 @@ export default class Balance {
 
     // HUD
     timeBar(ctx, 1 - this.t / this.dur);
-    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(1)}s`, 200, 50, { size: 22 });
+    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(1)}s`, W / 2, 52, { size: 22 });
     const wdir = this.wind > 0.15 ? 'WIND →' : this.wind < -0.15 ? '← WIND' : 'calm';
-    label(ctx, wdir, 200, 80, { size: 18, color: '#fff3c4' });
+    label(ctx, wdir, W / 2, 82, { size: 18, color: '#fff3c4' });
     ctx.globalAlpha = 0.35;
-    label(ctx, '◀ LEAN', 60, 560, { size: 20 });
-    label(ctx, 'LEAN ▶', 340, 560, { size: 20 });
+    label(ctx, '◀ LEAN', 80, H - 40, { size: 26 });
+    label(ctx, 'LEAN ▶', W - 80, H - 40, { size: 26 });
     ctx.globalAlpha = 1;
   }
 }

@@ -1,7 +1,7 @@
 import { W, H, shuffle, skyFill, label, timeBar, rrect } from '../engine.js';
 import { drawCharacter, CHARACTERS } from '../characters.js';
 
-const CW = 80, CH = 100, GAP = 12, X0 = (W - (CW * 4 + GAP * 3)) / 2, Y0 = 120;
+const COLS = 8, CW = 76, CH = 104, GAP = 10, X0 = (W - (CW * COLS + GAP * (COLS - 1))) / 2, Y0 = 150;
 
 export default class Memory {
   static info = {
@@ -15,7 +15,7 @@ export default class Memory {
     this.t = 0; this.dur = 60;
     const chars = shuffle(CHARACTERS).slice(0, 8);
     this.cards = shuffle([...chars, ...chars]).map((ch, i) => ({
-      ch, x: X0 + (i % 4) * (CW + GAP), y: Y0 + Math.floor(i / 4) * (CH + GAP), up: false, matched: false, f: 0,
+      ch, x: X0 + (i % COLS) * (CW + GAP), y: Y0 + Math.floor(i / COLS) * (CH + GAP), up: false, matched: false, f: 0,
     }));
     this.sel = []; this.lock = 0; this.pairs = 0;
     this.done = false; this.score = 0; this.ending = 0;
@@ -80,7 +80,7 @@ export default class Memory {
       ctx.restore();
     }
     timeBar(ctx, 1 - this.t / this.dur);
-    label(ctx, `Pairs ${this.pairs} / 8`, 200, 60, { size: 26 });
-    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(0)}s left`, 200, 92, { size: 18, color: '#1d2b53', stroke: null });
+    label(ctx, `Pairs ${this.pairs} / 8`, W / 2, 60, { size: 26 });
+    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(0)}s left`, W / 2, 92, { size: 18, color: '#1d2b53', stroke: null });
   }
 }

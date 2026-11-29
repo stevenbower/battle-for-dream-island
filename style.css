@@ -33,15 +33,16 @@ body {
     linear-gradient(#5bb8ec 0%, #9fdcff 48%, #3fb6e0 48%, #1d6fa5 100%);
 }
 #stage.playing { touch-action: none; }
+/* The game is landscape (720x500 logical, 1.44:1): fill the screen, letterboxing the leftover */
 #app {
   position: relative;
   flex: none;
-  height: min(100%, calc(100vw * 3 / 2));
-  aspect-ratio: 2 / 3;
+  width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.44));
+  aspect-ratio: 720 / 500;
   overflow: hidden;
 }
-@media (min-aspect-ratio: 3/4) {
-  #app { height: calc(100% - 16px); border-radius: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); border: 4px solid var(--ink); }
+@media (pointer: fine) {
+  #app { width: min(calc(100% - 24px), calc((100dvh - 24px) * 1.44)); border-radius: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); border: 4px solid var(--ink); }
 }
 #game { display: block; width: 100%; height: 100%; touch-action: none; }
 
@@ -52,13 +53,14 @@ body {
   opacity: 0; transition: opacity 0.2s;
 }
 .side span {
-  font-size: min(12vw, 120px); color: #fff;
+  font-size: min(8vw, 90px); color: #fff;
   text-shadow: 0 4px 0 var(--ink);
   -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
   transition: transform 0.08s;
 }
-#stage.playing.sides .side { opacity: 0.35; }
-#stage.playing.sides .side.held { opacity: 0.85; }
+/* Only worth showing when the side margins are actually wide */
+@media (min-aspect-ratio: 17/10) { #stage.playing.sides .side { opacity: 0.35; } }
+@media (min-aspect-ratio: 17/10) { #stage.playing.sides .side.held { opacity: 0.85; } }
 #stage.playing.sides .side.held span { transform: scale(0.9); }
 
 #overlay {
@@ -204,4 +206,20 @@ div.g { cursor: default; }
   .gicon { font-size: 30px; }
   h2 { font-size: 22px; }
   .pic { width: 48px; height: 48px; }
+}
+
+/* Portrait on a touch device: ask to rotate (the game pauses meanwhile) */
+#rotate {
+  display: none;
+  position: absolute; inset: 0; z-index: 10;
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(#5bb8ec, #1d6fa5);
+  color: #fff; text-align: center; padding: 24px;
+}
+#rotate h2 { font-size: 34px; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+#rotate p { font-size: 18px; }
+#rotate .phone { font-size: 90px; animation: turn 2s ease-in-out infinite; }
+@keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate { display: flex; }
 }

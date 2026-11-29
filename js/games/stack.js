@@ -13,8 +13,8 @@ export default class Stack {
   constructor(player) {
     this.p = player;
     this.t = 0;
-    this.bh = 26; this.base = 560;
-    this.blocks = [{ x: 100, w: 200, hue: 30 }];
+    this.bh = 22; this.base = 470;
+    this.blocks = [{ x: (W - 220) / 2, w: 220, hue: 30 }];
     this.level = 0; this.cam = 0;
     this.debris = []; this.pops = [];
     this.failed = 0; this.ending = 0; this.cheer = 0;
@@ -27,7 +27,7 @@ export default class Stack {
     const fromLeft = this.blocks.length % 2 === 0;
     this.m = {
       w: top.w, x: fromLeft ? 0 : W - top.w, dir: fromLeft ? 1 : -1,
-      speed: 150 + this.level * 11, hue: (30 + this.blocks.length * 27) % 360,
+      speed: 230 + this.level * 14, hue: (30 + this.blocks.length * 27) % 360,
     };
   }
   yOf(i) { return this.base - (i + 1) * this.bh; }
@@ -46,7 +46,7 @@ export default class Stack {
     }
     if (Math.abs(m.x - top.x) < 6) {
       this.blocks.push({ x: top.x, w: top.w, hue: m.hue });
-      this.pops.push({ text: 'PERFECT!', x: 200, y: y - 10 + this.cam, life: 0.9, color: '#ffe14d' });
+      this.pops.push({ text: 'PERFECT!', x: W / 2, y: y - 10 + this.cam, life: 0.9, color: '#ffe14d' });
     } else {
       this.blocks.push({ x: L, w: ov, hue: m.hue });
       const left = m.x < top.x;
@@ -114,14 +114,14 @@ export default class Stack {
 
     // cheering contestant on a cloud, top-left
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.beginPath(); ctx.ellipse(52, 150, 42, 14, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(80, 140, 46, 15, 0, 0, 7); ctx.fill();
     const s = 40;
     const hop = this.cheer > 0 ? Math.sin((this.cheer / 0.5) * Math.PI) * 14 : 0;
-    drawCharacter(ctx, this.p, 52, 145 - FEET * s - hop, s, {
+    drawCharacter(ctx, this.p, 80, 135 - FEET * s - hop, s, {
       t: this.t, arms: this.cheer > 0 || this.ending ? 'up' : 'down',
       mood: this.failed ? 'sad' : this.cheer > 0 ? 'grin' : 'happy', look: 1,
     });
 
-    label(ctx, `Height ${this.level} / ${GOAL}`, 200, 40, { size: 26 });
+    label(ctx, `Height ${this.level} / ${GOAL}`, W / 2, 40, { size: 26 });
   }
 }

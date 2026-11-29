@@ -38,6 +38,8 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
+// Touch devices held in portrait get a "turn sideways" prompt (see #rotate in style.css)
+const rotateNeeded = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
 const S = { mode: 'menu', game: null, cd: 0, post: 0, onEnd: null, t: 0, crowd: shuffle(CHARACTERS).slice(0, 6), confetti: [] };
 
 let last = performance.now();
@@ -46,12 +48,15 @@ function loop(now) {
   last = now;
   S.t += dt;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  if (S.mode === 'countdown') {
+  if (rotateNeeded.matches && S.mode !== 'menu') {
+    // iPad held upright: freeze the challenge until it's turned sideways
+    S.game.draw(ctx);
+  } else if (S.mode === 'countdown') {
     S.game.draw(ctx);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, W, H);
     S.cd -= dt;
     const n = Math.ceil(S.cd);
-    label(ctx, n > 0 ? String(n) : 'GO!', 200, 300, { size: 96, color: '#ffe14d' });
+    label(ctx, n > 0 ? String(n) : 'GO!', W / 2, H / 2, { size: 96, color: '#ffe14d' });
     if (S.cd <= -0.4) S.mode = 'play';
   } else if (S.mode === 'play') {
     S.game.update(dt);
@@ -60,8 +65,8 @@ function loop(now) {
   } else if (S.mode === 'post') {
     S.game.draw(ctx);
     ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, 0, W, H);
-    label(ctx, 'FINISH!', 200, 270, { size: 64, color: '#ffe14d' });
-    label(ctx, `Score: ${S.game.score}`, 200, 340, { size: 36 });
+    label(ctx, 'FINISH!', W / 2, H / 2 - 35, { size: 64, color: '#ffe14d' });
+    label(ctx, `Score: ${S.game.score}`, W / 2, H / 2 + 35, { size: 36 });
     S.post -= dt;
     if (S.post <= 0) {
       S.mode = 'menu';
@@ -77,17 +82,17 @@ requestAnimationFrame(loop);
 
 function drawBackdrop(dt) {
   const t = S.t;
-  skyFill(ctx, '#6ec6f5', '#e3f6ff', 380);
+  skyFill(ctx, '#6ec6f5', '#e3f6ff', 320);
   clouds(ctx, t, 10);
-  sea(ctx, 360, t);
-  islandShape(ctx, 200, 470, 190, 75);
-  palm(ctx, 330, 440, 1, t);
+  sea(ctx, 300, t);
+  islandShape(ctx, W / 2, 440, 320, 95);
+  palm(ctx, 590, 410, 1, t);
   const n = S.crowd.length;
   S.crowd.forEach((ch, i) => {
-    const x = 60 + (i * 280) / Math.max(1, n - 1);
+    const x = n === 1 ? W / 2 : 130 + (i * (W - 260)) / (n - 1);
     const hop = Math.abs(Math.sin(t * 3 + i * 1.3)) * 12;
     const s = 44;
-    drawCharacter(ctx, ch, x, 440 + (i % 2) * 14 - FEET * s - hop, s, { t, arms: S.confetti.length ? 'up' : 'down', mood: S.crowdMood?.[i] || 'happy' });
+    drawCharacter(ctx, ch, x, 405 + (i % 2) * 14 - FEET * s - hop, s, { t, arms: S.confetti.length ? 'up' : 'down', mood: S.crowdMood?.[i] || 'happy' });
   });
   for (const c of S.confetti) {
     c.vy += 60 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.r += c.vr * dt;

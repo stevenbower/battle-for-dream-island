@@ -1,8 +1,8 @@
 import { W, H, clamp, rand, shuffle, sea, palm, label, rrect, islandShape } from '../engine.js';
 import { drawCharacter, CHARACTERS } from '../characters.js';
 
-const LANES = [170, 262, 354, 446];
-const X_START = 40, X_END = 320;
+const LANES = [128, 203, 278, 353];
+const X_START = 60, X_END = 590;
 
 export default class Row {
   static info = {
@@ -76,15 +76,15 @@ export default class Row {
 
   draw(ctx) {
     const t = this.t;
-    ctx.fillStyle = '#9fe3ff'; ctx.fillRect(0, 0, W, 110);
-    sea(ctx, 110, t, H - 110);
+    ctx.fillStyle = '#9fe3ff'; ctx.fillRect(0, 0, W, 80);
+    sea(ctx, 80, t, H - 80);
     // dock & finish island
-    ctx.fillStyle = '#8b5a2b'; ctx.fillRect(0, 120, 22, 370);
-    ctx.save(); ctx.translate(390, 310); ctx.rotate(-Math.PI / 2); islandShape(ctx, 0, 0, 220, 60); ctx.restore();
-    palm(ctx, 372, 220, 0.6, t);
-    palm(ctx, 372, 430, 0.6, t);
+    ctx.fillStyle = '#8b5a2b'; ctx.fillRect(0, 85, 26, 320);
+    ctx.save(); ctx.translate(700, 240); ctx.rotate(-Math.PI / 2); islandShape(ctx, 0, 0, 175, 70); ctx.restore();
+    palm(ctx, 680, 175, 0.6, t);
+    palm(ctx, 680, 345, 0.6, t);
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
-    ctx.beginPath(); ctx.moveTo(X_END + 20, 120); ctx.lineTo(X_END + 20, 490); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(X_END + 22, 85); ctx.lineTo(X_END + 22, 400); ctx.stroke(); ctx.setLineDash([]);
 
     this.racers.forEach((r, i) => {
       const y = LANES[i];
@@ -102,16 +102,16 @@ export default class Row {
       else label(ctx, r.ch.name, x, y - 50 + bob, { size: 13 });
     });
 
-    if (this.splash > 0) label(ctx, 'SPLASH! Alternate!', 200, 520, { size: 22, color: '#bff4ff' });
-    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(1)}s`, 200, 30, { size: 22, color: '#1d2b53', stroke: '#fff' });
+    if (this.splash > 0) label(ctx, 'SPLASH! Alternate!', W / 2, 402, { size: 22, color: '#bff4ff' });
+    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(1)}s`, W - 20, 36, { size: 24, color: '#1d2b53', stroke: '#fff', align: 'right' });
     const p = this.place();
-    label(ctx, `Place: ${p}${['st', 'nd', 'rd', 'th'][p - 1]}`, 200, 70, { size: 24 });
+    label(ctx, `Place: ${p}${['st', 'nd', 'rd', 'th'][p - 1]}`, 20, 36, { size: 26, align: 'left' });
     const next = this.last === 'L' ? 'R' : 'L';
-    for (const [side, bx] of [['L', 20], ['R', 210]]) {
-      rrect(ctx, bx, 540, 170, 46, 14);
+    for (const [side, bx] of [['L', 20], ['R', W / 2 + 20]]) {
+      rrect(ctx, bx, 424, W / 2 - 40, 54, 14);
       ctx.fillStyle = side === next ? '#ffd93d' : 'rgba(255,255,255,0.35)'; ctx.fill();
       ctx.strokeStyle = '#1d2b53'; ctx.lineWidth = 3; ctx.stroke();
-      label(ctx, side === 'L' ? '◀ LEFT' : 'RIGHT ▶', bx + 85, 564, { size: 20, color: '#1d2b53', stroke: null });
+      label(ctx, side === 'L' ? '◀ LEFT' : 'RIGHT ▶', bx + (W / 2 - 40) / 2, 451, { size: 24, color: '#1d2b53', stroke: null });
     }
   }
 }

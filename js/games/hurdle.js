@@ -11,8 +11,8 @@ export default class Hurdle {
   constructor(player) {
     this.p = player;
     this.t = 0; this.dur = 40;
-    this.ground = 470;
-    this.px = 90; this.py = 0; this.vy = 0;
+    this.ground = 400;
+    this.px = 130; this.py = 0; this.vy = 0;
     this.obs = []; this.dist = 0; this.nextGap = 300; this.scroll = 0;
     this.hearts = 3; this.inv = 0;
     this.done = false; this.score = 0;
@@ -65,19 +65,19 @@ export default class Hurdle {
 
   draw(ctx) {
     const t = this.t;
-    skyFill(ctx, '#6ec6f5', '#d8f3ff', 380);
+    skyFill(ctx, '#6ec6f5', '#d8f3ff', 300);
     clouds(ctx, t, 18);
-    sea(ctx, 330, t, 100);
-    for (let i = 0; i < 3; i++) {
-      const x = ((i * 180 - this.scroll * 0.3) % 540 + 540) % 540 - 70;
-      palm(ctx, x, 440, 0.8, t);
+    sea(ctx, 260, t, 100);
+    for (let i = 0; i < 5; i++) {
+      const x = ((i * 190 - this.scroll * 0.3) % 950 + 950) % 950 - 80;
+      palm(ctx, x, 370, 0.8, t);
     }
     ctx.fillStyle = '#f3d79b';
-    ctx.fillRect(0, 420, W, H - 420);
+    ctx.fillRect(0, 350, W, H - 350);
     ctx.fillStyle = '#e4c27f';
-    for (let i = 0; i < 12; i++) {
-      const x = ((i * 70 - this.scroll) % 840 + 840) % 840 - 20;
-      ctx.beginPath(); ctx.ellipse(x, 500 + (i % 3) * 30, 10, 3, 0, 0, 7); ctx.fill();
+    for (let i = 0; i < 20; i++) {
+      const x = ((i * 76 - this.scroll) % 1520 + 1520) % 1520 - 20;
+      ctx.beginPath(); ctx.ellipse(x, 425 + (i % 3) * 25, 10, 3, 0, 0, 7); ctx.fill();
     }
 
     for (const o of this.obs) {
@@ -107,6 +107,6 @@ export default class Hurdle {
 
     timeBar(ctx, 1 - this.t / this.dur);
     label(ctx, '♥'.repeat(this.hearts) + '♡'.repeat(3 - this.hearts), 20, 55, { size: 28, color: '#ff5d73', align: 'left' });
-    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(0)}s`, 380, 55, { size: 22, align: 'right' });
+    label(ctx, `${Math.max(0, this.dur - this.t).toFixed(0)}s`, W - 20, 55, { size: 22, align: 'right' });
   }
 }

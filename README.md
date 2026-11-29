@@ -23,7 +23,7 @@ An object-show elimination game that runs in the browser. Two teams of everyday 
 | 🃏 | Mirror Match: memory card pairs | Tap cards |
 | 🛶 | Raft Rally: alternate paddles to race | Alternate ← →, or tap left/right halves |
 
-Works with mouse, keyboard and touch (phones included).
+Works with mouse, keyboard and touch. The game is landscape: on an iPad or phone held upright it pauses and asks you to turn the device sideways.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ Pages serves the site straight from the `main` branch (Settings → Pages → So
 ```
 index.html, style.css     page shell and menu styling
 js/main.js                season flow, teams, eliminations, menus
-js/engine.js              shared drawing helpers (400×600 logical canvas)
+js/engine.js              shared drawing helpers (720×500 landscape logical canvas)
 js/characters.js          the contestants (drawn procedurally)
 js/games/*.js             one file per challenge
 ```

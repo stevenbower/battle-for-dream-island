@@ -1,0 +1,9 @@
+{
+  "name": "Battle for Lucky Isle",
+  "short_name": "Lucky Isle",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d6fa5",
+  "theme_color": "#1d6fa5"
+}

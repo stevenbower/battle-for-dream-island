@@ -1,5 +1,5 @@
-// Shared constants and drawing helpers. All games draw in a 400x600 logical space.
-export const W = 400, H = 600;
+// Shared constants and drawing helpers. All games draw in a 720x500 (landscape) logical space.
+export const W = 720, H = 500;
 export const FONT = '"Baloo 2", "Trebuchet MS", system-ui, sans-serif';
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -53,7 +53,7 @@ export function label(ctx, str, x, y, o = {}) {
 export function clouds(ctx, t, speed = 12, alpha = 0.9) {
   ctx.save();
   ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-  const list = [[40, 80, 1], [230, 55, 0.8], [330, 130, 1.1], [130, 165, 0.7]];
+  const list = [[40, 80, 1], [230, 55, 0.8], [330, 130, 1.1], [130, 165, 0.7], [520, 70, 0.9], [640, 140, 0.75]];
   for (const [x0, y, s] of list) {
     const x = ((x0 + t * speed * s) % (W + 160)) - 80;
     ctx.beginPath();
@@ -132,11 +132,11 @@ export function islandShape(ctx, x, y, rx, ry) {
 
 export function timeBar(ctx, frac, color = '#ffd93d') {
   frac = clamp(frac, 0, 1);
-  rrect(ctx, 20, 14, 360, 16, 8);
+  rrect(ctx, 20, 14, W - 40, 16, 8);
   ctx.fillStyle = 'rgba(29,43,83,0.6)';
   ctx.fill();
   if (frac > 0) {
-    rrect(ctx, 22, 16, 356 * frac, 12, 6);
+    rrect(ctx, 22, 16, (W - 44) * frac, 12, 6);
     ctx.fillStyle = frac < 0.2 ? '#ff6b6b' : color;
     ctx.fill();
   }
